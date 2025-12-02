@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podcast Hub</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            background: #eef1f5;
+        }
+
+        header {
+            background: #4A148C;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .container {
+            width: 70%;
+            margin: 20px auto;
+        }
+
+        .upload-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .upload-box input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #4A148C;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            margin-top: 40px;
+            text-align: center;
+            color: #4A148C;
+        }
+
+        .podcast-list {
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            background: #00695C;
+            text-decoration: none;
+            padding: 6px 12px;
+            color: white;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>🎧 Podcast Hub</header>
+
+<div class="container">
+
+    <div class="upload-box">
+        <h3>Upload New Podcast Episode</h3>
+        <input type="text" id="title" placeholder="Episode Title">
+        <input type="file" id="audioFile" accept="audio/*">
+        <button onclick="addEpisode()">Upload Episode</button>
+    </div>
+
+    <h2>Your Podcast Episodes</h2>
+    <div id="episodes" class="podcast-list"></div>
+
+</div>
+
+<script>
+    let episodes = [];
+
+    function addEpisode() {
+        const title = document.getElementById("title").value;
+        const file = document.getElementById("audioFile").files[0];
+
+        if (!title || !file) {
+            alert("Please enter a title and choose an audio file.");
+            return;
+        }
+
+        const url = URL.createObjectURL(file);
+
+        episodes.push({ title, url });
+
+        document.getElementById("title").value = "";
+        document.getElementById("audioFile").value = "";
+
+        displayEpisodes();
+    }
+
+    function displayEpisodes() {
+        const container = document.getElementById("episodes");
+        container.innerHTML = "";
+
+        episodes.forEach(ep => {
+            container.innerHTML += `
+                <div class="card">
+                    <div class="card-title">${ep.title}</div>
+                    <audio controls>
+                        <source src="${ep.url}" type="audio/mpeg">
+                    </audio>
+                    <br>
+                    <a class="download-btn" download href="${ep.url}">Download</a>
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>
+
